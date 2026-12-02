@@ -39,4 +39,4 @@ python src/main.py
 
 ## Технологии
 
-Python, Ultralytics YOLO, OpenCV, NumPy, CustomTkinter, Tkinter (разметчик).
+Python, Ultralytics YOLO, OpenCV, NumPy, CustomTkinter, Tkinter (для разметки).
