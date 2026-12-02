@@ -21,7 +21,7 @@ pip install -r requirements.txt
 python src/main.py
 ```
 
-Подробнее: [docs/INSTALL.md](docs/INSTALL.md) и [docs/USAGE.md](docs/USAGE.md).
+Подробнее: [docs/INSTALL.md](docs/install.md) и [docs/USAGE.md](docs/usage.md).
 
 ## Структура проекта
 
