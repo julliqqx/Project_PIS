@@ -123,7 +123,6 @@ class DatasetAnnotator:
         scale = min(800/w, 600/h)
         self.display_w = int(w * scale)
         self.display_h = int(h * scale)
-        
         img_rgb = cv2.cvtColor(self.img_cv, cv2.COLOR_BGR2RGB)
         img_pil = Image.fromarray(img_rgb).resize((self.display_w, self.display_h))
         self.img_tk = ImageTk.PhotoImage(img_pil)
@@ -219,7 +218,6 @@ class DatasetAnnotator:
             return
 
         new_name_base = self.get_next_filename()
-        
         src_img_path = self.image_paths[self.current_idx]
         ext = os.path.splitext(src_img_path)[1]
         dst_img_path = os.path.join(self.dataset_dir, "images", f"{new_name_base}{ext}")
