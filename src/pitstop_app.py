@@ -638,7 +638,6 @@ class F1PitStopApp(ctk.CTk):
         self.progress.set(1)
         self._update_buttons()
         messagebox.showinfo("Готово", f"Видео сохранено:\n{out}")
-
 if __name__ == "__main__":
     app = F1PitStopApp()
     app.mainloop()
