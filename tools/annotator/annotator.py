@@ -68,7 +68,6 @@ class DatasetAnnotator:
         self.canvas = tk.Canvas(self.root, cursor="cross", bg="#333333", highlightthickness=0)
         self.canvas.pack(fill=tk.BOTH, expand=True, padx=10, pady=10)
         
-        # События мыши
         self.canvas.bind("<ButtonPress-1>", self.on_press)
         self.canvas.bind("<B1-Motion>", self.on_drag)
         self.canvas.bind("<ButtonRelease-1>", self.on_release)
@@ -81,7 +80,7 @@ class DatasetAnnotator:
 
         self.root.bind_all("<Control-z>", self.undo_box)
         self.root.bind_all("<Control-Z>", self.undo_box)
-        self.root.bind_all("<BackSpace>", self.undo_box) # Backspace - самая надежная клавиша
+        self.root.bind_all("<BackSpace>", self.undo_box) 
 
     def choose_dataset_dir(self):
         path = filedialog.askdirectory(title="Выберите папку для сохранения dataset")
@@ -134,7 +133,6 @@ class DatasetAnnotator:
         self.redraw_canvas()
 
     def redraw_canvas(self):
-        """ГЛАВНАЯ ФУНКЦИЯ: Очищает холст и заново рисует картинку + все сохраненные рамки."""
         self.canvas.delete("all")
         
         if self.img_tk:
@@ -185,7 +183,6 @@ class DatasetAnnotator:
         self.redraw_canvas()
 
     def undo_box(self, event=None):
-        """Удаляет последнюю добавленную рамку и перерисовывает холст."""
         if self.boxes:
             self.boxes.pop() 
             self.redraw_canvas() 
@@ -232,7 +229,6 @@ class DatasetAnnotator:
         dst_lbl_path = os.path.join(self.dataset_dir, "labels", f"{new_name_base}.txt")
         with open(dst_lbl_path, "w") as f:
             for (x1, y1, x2, y2) in self.boxes:
-                # Нормализация YOLO (0.0 - 1.0)
                 x_center = ((x1 + x2) / 2) / self.display_w
                 y_center = ((y1 + y2) / 2) / self.display_h
                 width = (x2 - x1) / self.display_w
