@@ -12,8 +12,8 @@ import customtkinter as ctk
 from PIL import Image, ImageTk
 from ultralytics import YOLO
 
-MODEL_PATH = r"D:\Учёба\4 курс\ПИС\best3.pt"
-OUTPUT_DIR = Path(r"D:\Учёба\4 курс\ПИС\video_output")
+MODEL_PATH = Path("models/best.pt")
+OUTPUT_DIR = Path("output")
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 VIDEO_EXTS = {".mp4", ".avi", ".mov", ".mkv"}
