@@ -9,7 +9,7 @@
 ## Шаги
 
 ```bash
-git clone https://github.com/[user]/[repo].git
+git clone https://github.com/julliqqx/Project_PIS.git
 cd [repo]
 python -m venv venv
 venv\Scripts\activate
